@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>HAMAKOM (המקום) – Главная • март 2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Georgia", "Times New Roman", serif;
+      background: #dcd7c9;
+      padding: 24px 0 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 1120px;
+      padding: 0 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      width: 100%;
+      background: #fdfaf2;
+      box-shadow: 0 0 20px rgba(0,0,0,0.25);
+      padding: 28px 40px 48px;
+      border: 1px solid #c8c2b3;
+    }
+
+    .masthead {
+      border-bottom: 3px solid #111;
+      padding-bottom: 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .masthead-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .masthead-logo img {
+      display: block;
+      height: 80px;
+    }
+
+    .masthead-title {
+      font-family: "Times New Roman", Georgia, "Times", serif;
+      font-size: 48px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #111;
+    }
+
+    .masthead-subtitle {
+      font-family: "Times New Roman", Georgia, "Times", serif;
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #555;
+      margin-top: 4px;
+    }
+
+    .masthead-meta {
+      font-family: "Times New Roman", Georgia, "Times", serif;
+      font-size: 13px;
+      text-align: right;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #333;
+    }
+
+    .masthead-meta span {
+      display: block;
+    }
+
+    .top-nav {
+      border-bottom: 1px solid #999;
+      padding: 8px 0 10px;
+      margin-bottom: 22px;
+    }
+    .top-nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+    .top-nav a {
+      text-decoration: none;
+      color: #222;
+      padding-bottom: 3px;
+      border-bottom: 2px solid transparent;
+    }
+    .top-nav a:hover { border-color: #111; }
+
+    .separator { border-top: 1px solid #999; margin-bottom: 20px; }
+
+    /* СЕТКА НОВОСТЕЙ */
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    .news-card {
+      border: 1px solid #ddd;
+      padding: 16px;
+      background: #fdfaf2;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-card .rubric {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #777;
+      letter-spacing: 0.16em;
+      margin-bottom: 4px;
+    }
+
+    .news-card h2 {
+      font-size: 22px;
+      margin: 0 0 8px;
+      line-height: 1.3;
+    }
+
+    .news-card .photo-box {
+      border: 1px solid #999;
+      background: #f5f2ea;
+      padding: 4px;
+      margin: 8px 0 6px;
+    }
+
+    .news-card .photo-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .news-card .caption {
+      font-size: 11px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .news-card p {
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .source-block {
+      font-size: 11px;
+      color: #8b1e1e;
+      margin-top: 6px;
+      border-top: 1px dotted #ccc;
+      padding-top: 6px;
+    }
+    .source-block a {
+      color: #8b1e1e;
+      text-decoration: none;
+      border-bottom: 1px dotted #8b1e1e;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .bottom-row {
+      border-top: 1px solid #999;
+      padding-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      font-size: 14px;
+      margin-top: 30px;
+    }
+    .teaser {
+      border-right: 1px solid #ccc;
+      padding-right: 14px;
+    }
+    .teaser:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+    .teaser-title {
+      font-weight: 700;
+      margin-bottom: 5px;
+      font-size: 15px;
+    }
+    .teaser-rubric {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #777;
+      margin-bottom: 3px;
+    }
+    .teaser-text { text-align: justify; }
+
+    @media (max-width: 900px) {
+      .news-grid { grid-template-columns: 1fr; }
+      .bottom-row { grid-template-columns: 1fr; }
+      .teaser {
+        border-right: none;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+  <div class="page">
+    <!-- ШАПКА -->
+    <header class="masthead">
+      <div class="masthead-left">
+        <div style="display:flex; align-items:center; gap:20px;">
+          <div class="masthead-logo">
+            <img src="hamakom-logo.png" alt="HAMAKOM (המקום)" />
+          </div>
+          <div>
+            <div class="masthead-title">HAMAKOM (המקום)</div>
+            <div class="masthead-subtitle">МЕСТО, ГДЕ ВСТРЕЧАЮТСЯ НОВОСТИ И ЛЮДИ.</div>
+          </div>
+        </div>
+      </div>
+      <div class="masthead-meta">
+        <span>МАРТ 2026 • НОМЕР 1</span>
+        <span>ЕЖЕМЕСЯЧНАЯ ГАЗЕТА</span>
+      </div>
+    </header>
+
+    <!-- МЕНЮ -->
+    <nav class="top-nav">
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="israel-europe.html">Израиль и Европа</a></li>
+        <li><a href="kultura.html">Культура и общество</a></li>
+        <li><a href="prazdniki.html">Праздники и традиции</a></li>
+      </ul>
+    </nav>
+
+    <div class="separator"></div>
+
+    <!-- СЕТКА НОВОСТЕЙ (полные тексты, без ссылок "читать дальше") -->
+    <div class="news-grid">
+
+      <!-- 1. Амстердам (главная, на всю ширину) -->
+      <div class="news-card full-width">
+        <div class="rubric">МИР • ЕВРЕЙСКИЕ НОВОСТИ</div>
+        <h2>Взрыв у еврейской школы в Амстердаме</h2>
+        <div class="photo-box">
+          <img src="sanagoga.png" alt="Еврейская школа в Амстердаме">
+        </div>
+        <div class="caption">
+          У здания школы усилили меры безопасности после взрыва.
+        </div>
+        <p><strong>Амстердам.</strong> В ночь на 14 марта у внешней стены еврейской школы в районе Бюйтенвельдерт произошел взрыв. Полиция и пожарные оперативно прибыли на место, пострадавших нет, материальный ущерб незначителен.</p>
+        <p>Мэр Амстердама Фемке Халсема назвала произошедшее целенаправленным нападением: «Это трусливый акт агрессии против еврейской общины. Я понимаю страх и гнев евреев Амстердама. Они все чаще сталкиваются с антисемитизмом, и это неприемлемо. Школа должна быть местом, где дети могут безопасно получать уроки».</p>
+        <p>Камеры видеонаблюдения зафиксировали человека, который активировал взрывное устройство и скрылся на скутере. На видео виден логотип исламского движения «Харакат Ашаб аль-Ямин аль-Исламия» — тот же, что и на записи поджога в Роттердаме днем ранее. Это движение ранее взяло на себя ответственность за нападение на синагогу в Льеже в начале недели.</p>
+        <div class="source-block">
+          ИСТОЧНИК: <a href="https://at5.nl" target="_blank">AT5 Nieuws · at5.nl</a>
+        </div>
+      </div>
+
+      <!-- 2. Рамат-Ган (левая колонка) -->
+      <div class="news-card">
+        <div class="rubric">ИЗРАИЛЬ • БЕЗОПАСНОСТЬ</div>
+        <h2>Теракт в Рамат-Гане: ультраортодокс тяжело ранен</h2>
+        <div class="photo-box">
+          <img src="festival.png" alt="Улица Бялика в Рамат-Гане">
+        </div>
+        <div class="caption">
+          Место нападения на ультраортодоксального еврея.
+        </div>
+        <p><strong>12 марта.</strong> На улице Бялика в Рамат-Гане 20-летний житель арабской деревни Джат нанес несколько ножевых ударов 47-летнему мужчине, одетому как ультраортодоксальный еврей. Раненый в тяжелом состоянии доставлен в больницу «Ихилов» в Тель-Авиве.</p>
+        <p>Подозреваемый задержан полицией. Следствие проверяет версию теракта на националистической почве. Нападавший ранее не был известен спецслужбам.</p>
+        <div class="source-block">
+          ИСТОЧНИК: <a href="https://www.mako.co.il" target="_blank">Mako.co.il</a>
+        </div>
+      </div>
+
+      <!-- 3. Удары по Бейруту (правая колонка) -->
+      <div class="news-card">
+        <div class="rubric">БЛИЖНИЙ ВОСТОК • ЭСКАЛАЦИЯ</div>
+        <h2>Израиль нанес масштабные удары по Бейруту</h2>
+        <div class="photo-box">
+          <img src="youth.png" alt="Южный пригород Бейрута">
+        </div>
+        <div class="caption">
+          Южный пригород Бейрута после ударов ЦАХАЛ.
+        </div>
+        <p><strong>11 марта.</strong> Армия обороны Израиля начала «масштабную волну ударов» по южному пригороду Бейрута после того, как с территории Ливана по северной части Израиля были выпущены десятки ракет. Ситуация на границе остается крайне напряженной.</p>
+        <p>По данным ливанских источников, разрушены несколько зданий, которые, по версии Израиля, использовались боевиками. О жертвах пока не сообщается.</p>
+        <div class="source-block">
+          ИСТОЧНИК: <a href="https://www.reuters.com" target="_blank">Reuters</a>
+        </div>
+      </div>
+
+      <!-- 4. Пурим 2026 (левая колонка) -->
+      <div class="news-card">
+        <div class="rubric">ПРАЗДНИКИ</div>
+        <h2>Пурим 2026: свет против тьмы</h2>
+        <div class="photo-box">
+          <img src="calendar.png" alt="Празднование Пурима">
+        </div>
+        <div class="caption">
+          Еврейские общины по всему миру отметили Пурим 2–3 марта.
+        </div>
+        <p>Главный раввин России Берл Лазар в обращении к общине подчеркнул особую актуальность праздника в сегодняшних реалиях: «Когда мир в тревоге и неопределенности, необходимо укреплять в себе полное доверие Богу и верить, что в конце концов сила света одолеет силы тьмы».</p>
+        <p>Он напомнил, что главная идея Пурима — любить других, уважать других, дружить с другими, особенно в мире, где логика «другой — значит враг» до сих пор распространена и служит основой для идеологии терроризма.</p>
+        <div class="source-block">
+          ИСТОЧНИК: <a href="https://lechaim.ru" target="_blank">Лехаим · lechaim.ru</a>
+        </div>
+      </div>
+
+      <!-- 5. Дипломатия Грузия-Израиль (правая колонка) -->
+      <div class="news-card">
+        <div class="rubric">ДИПЛОМАТИЯ</div>
+        <h2>Израиль призвал Грузию «подтвердить дружбу»</h2>
+        <p>Заявление израильского посольства в Грузии, в котором говорится о 26-вековой дружбе между евреями и грузинами, но содержится призыв подтвердить эту дружбу в «сложные времена», вызвало разочарование в Тбилиси. Причиной стало посещение высокопоставленным грузинским дипломатом посольства Ирана для выражения соболезнований.</p>
+        <p>Грузинский политолог Давид Картвелишвили считает, что это заявление ставит правительство Грузии в сложное положение, требуя определить четкую позицию в конфликте между Израилем и Ираном.</p>
+        <div class="source-block">
+          ИСТОЧНИК: <a href="#" target="_blank">Вести Израиль</a>
+        </div>
+      </div>
+
+      <!-- 6. Турция / Нетаньяху (правая колонка, но можно и левую) -->
+      <div class="news-card">
+        <div class="rubric">МЕЖДУНАРОДНАЯ РЕАКЦИЯ</div>
+        <h2>Турция призвала судить Нетаньяху</h2>
+        <p>Спикер парламента Турции Нуман Куртулмуш заявил, что премьер-министр Израиля Биньямин Нетаньяху и его правительство «ввергают человечество в новый этап тьмы гитлеризма» и должны быть преданы суду. Он назвал происходящее агрессией сионистского менталитета, который взял под контроль правительство Израиля.</p>
+        <div class="source-block">
+          ИСТОЧНИК: <a href="https://tass.ru" target="_blank">ТАСС · tass.ru</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- НИЖНИЙ БЛОК (как в оригинале) -->
+    <section class="bottom-row">
+      <div class="teaser">
+        <div class="teaser-rubric">ОБЩИННАЯ ЖИЗНЬ</div>
+        <div class="teaser-title">Один день школьника</div>
+        <div class="teaser-text">
+          По субботам будильник звонит раньше обычного: дорога в воскресную школу, уроки, перерыв с разговорами и смехом...
+        </div>
+      </div>
+      <div class="teaser">
+        <div class="teaser-rubric">ОБЩИННАЯ ЖИЗНЬ</div>
+        <div class="teaser-title">Утренний миньян</div>
+        <div class="teaser-text">
+          Ранний подъём, знакомые лица, общий голос на любимых строках сидура и чашка кофе на маленькой кухне.
+        </div>
+      </div>
+      <div class="teaser">
+        <div class="teaser-rubric">ОБЩИННАЯ ЖИЗНЬ</div>
+        <div class="teaser-title">День волонтёра</div>
+        <div class="teaser-text">
+          Расставить стулья, встретить гостей, помочь детям, отвезти продукты пожилым — из таких задач складывается община.
+        </div>
+      </div>
+    </section>
+
+    <!-- КАЛЕНДАРЬ -->
+    <section style="margin-top: 30px; border-top: 1px solid #ccc; padding-top: 12px;">
+      <h3 style="font-family: 'Taamey Frank CLM', 'Times New Roman', serif; font-size: 18px; font-weight: 400; margin: 0 0 8px; color: #2b2b2b; font-style: italic; border-left: 4px solid #8b1e1e; padding-left: 12px;">
+        לוח שנה • Календарь праздников 2026
+      </h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px 18px; font-size: 13px; margin-bottom: 4px;">
+        <span>🌳 2 фев – Ту би-Шват</span>
+        <span>🎭 2–3 мар – Пурим</span>
+        <span>🌿 1–9 апр – Песах</span>
+        <span>🔥 5 мая – Лаг ба-Омер</span>
+        <span>⚡ 21–23 мая – Шавуот</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px 18px; font-size: 13px;">
+        <span>🍎 11–13 сен – Рош ха-Шана</span>
+        <span>📿 20–21 сен – Йом-Кипур</span>
+        <span>🏕️ 25 сен–2 окт – Суккот</span>
+        <span>📜 3–4 окт – Симхат Тора</span>
+        <span>🕎 4–12 дек – Ханука</span>
+      </div>
+      <div style="margin-top: 8px; font-size: 11px; color: #777; display: flex; flex-wrap: wrap; gap: 12px 20px; border-top: 1px dotted #ccc; padding-top: 6px;">
+        <span>🕯️ Берлин: за 18 мин</span>
+        <span>🕯️ Иерусалим: за 40 мин</span>
+        <span style="font-style: italic;">* Даты для диаспоры</span>
+      </div>
+    </section>
+
+  </div> <!-- page -->
+</div> <!-- page-wrapper -->
+
+</body>
+</html>
